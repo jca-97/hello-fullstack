@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hello Fullstack</title>
+</head>
+<body>
+  <h1>Hello World Fullstack App</h1>
+  <p id="message">Loading message...</p>
+
+  <script>
+    fetch("/api/hello")
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("message").textContent = data.message;
+      })
+      .catch(() => {
+        document.getElementById("message").textContent = "Error connecting to backend.";
+      });
+  </script>
+</body>
+</html>
